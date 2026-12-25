@@ -2609,8 +2609,21 @@ function renderLandingProxies(vpnGateNames) {
         .map(normalizeVpnGateName)
         .filter((text) => text !== "")
         .sort(compareVpnGateNames);
-    const items = [JSON.stringify("🚀 节点选择")];
+    const preferred =
+        sorted.find((text) => {
+            const key = vpnGateSortKey(text);
+            return key !== null && key.cc === "JP" && key.rank === VPNGATE_SORT_RANK_HOME;
+        }) ||
+        sorted.find((text) => {
+            const key = vpnGateSortKey(text);
+            return key !== null && key.rank === VPNGATE_SORT_RANK_HOME;
+        }) ||
+        null;
+    const items = [];
+    if (preferred !== null) items.push(JSON.stringify(preferred));
+    items.push(JSON.stringify("\u{1F680} \u8282\u70B9\u9009\u62E9"));
     for (const text of sorted) {
+        if (text === preferred) continue;
         items.push(JSON.stringify(text));
     }
     return `[${items.join(", ")}]`;
